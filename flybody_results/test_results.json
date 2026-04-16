@@ -1,0 +1,1421 @@
+{
+  "timestamp": "2026-04-10T11:20:29.444866",
+  "dependencies": {
+    "numpy": true,
+    "dm_control": true,
+    "mujoco": true,
+    "flybody": true,
+    "matplotlib": true,
+    "h5py": true,
+    "mediapy": true
+  },
+  "results": [
+    {
+      "test_name": "dependencies_check",
+      "passed": true,
+      "duration": 0.0,
+      "message": "所有依赖库已正确安装",
+      "details": {
+        "all_dependencies": {
+          "numpy": true,
+          "dm_control": true,
+          "mujoco": true,
+          "flybody": true,
+          "matplotlib": true,
+          "h5py": true,
+          "mediapy": true
+        },
+        "missing_dependencies": [],
+        "python_version": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:36:49) [MSC v.1944 64 bit (AMD64)]",
+        "numpy_version": "1.26.4"
+      }
+    },
+    {
+      "test_name": "fruitfly_model",
+      "passed": true,
+      "duration": 0.2266385555267334,
+      "message": "果蝇模型创建成功",
+      "details": {
+        "num_bodies": 67,
+        "num_joints": 102,
+        "num_actuators": 65,
+        "num_sensors": 21,
+        "num_geoms": 159,
+        "body_names": [
+          "thorax",
+          "head",
+          "rostrum",
+          "haustellum",
+          "labrum_left",
+          "labrum_right",
+          "antenna_left",
+          "antenna_right",
+          "wing_left",
+          "wing_right",
+          "abdomen",
+          "abdomen_2",
+          "abdomen_3",
+          "abdomen_4",
+          "abdomen_5",
+          "abdomen_6",
+          "abdomen_7",
+          "haltere_left",
+          "haltere_right",
+          "coxa_T1_left"
+        ],
+        "joint_names": [
+          "head_abduct",
+          "head_twist",
+          "head",
+          "rostrum",
+          "haustellum_abduct",
+          "haustellum",
+          "labrum_left",
+          "labrum_right",
+          "antenna_abduct_left",
+          "antenna_twist_left",
+          "antenna_left",
+          "antenna_abduct_right",
+          "antenna_twist_right",
+          "antenna_right",
+          "wing_yaw_left",
+          "wing_roll_left",
+          "wing_pitch_left",
+          "wing_yaw_right",
+          "wing_roll_right",
+          "wing_pitch_right"
+        ],
+        "actuator_names": [
+          "head_abduct",
+          "head_twist",
+          "head",
+          "wing_yaw_left",
+          "wing_roll_left",
+          "wing_pitch_left",
+          "wing_yaw_right",
+          "wing_roll_right",
+          "wing_pitch_right",
+          "abdomen_abduct",
+          "abdomen",
+          "coxa_abduct_T1_left",
+          "coxa_twist_T1_left",
+          "coxa_T1_left",
+          "femur_twist_T1_left",
+          "femur_T1_left",
+          "tibia_T1_left",
+          "tarsus_T1_left",
+          "tarsus2_T1_left",
+          "coxa_abduct_T1_right"
+        ]
+      }
+    },
+    {
+      "test_name": "env_template_task",
+      "passed": true,
+      "duration": 1.768848180770874,
+      "message": "环境 template_task 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              59
+            ],
+            "dtype": "float64"
+          },
+          "walker/appendages_pos": {
+            "shape": [
+              21
+            ],
+            "dtype": "float64"
+          },
+          "walker/force": {
+            "shape": [
+              18
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/touch": {
+            "shape": [
+              6
+            ],
+            "dtype": "float64"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            59
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.2,
+            -3.0,
+            -0.5,
+            -0.7,
+            -1.05,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9
+          ],
+          "maximum": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.2,
+            3.0,
+            0.3,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9
+          ]
+        },
+        "num_observations": 10,
+        "action_dim": 59,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "env_walk_on_ball",
+      "passed": true,
+      "duration": 1.2988324165344238,
+      "message": "环境 walk_on_ball 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              59
+            ],
+            "dtype": "float64"
+          },
+          "walker/appendages_pos": {
+            "shape": [
+              21
+            ],
+            "dtype": "float64"
+          },
+          "walker/force": {
+            "shape": [
+              18
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/touch": {
+            "shape": [
+              6
+            ],
+            "dtype": "float64"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/ball_qvel": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            59
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.2,
+            -3.0,
+            -0.5,
+            -0.7,
+            -1.05,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9
+          ],
+          "maximum": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.2,
+            3.0,
+            0.3,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9
+          ]
+        },
+        "num_observations": 11,
+        "action_dim": 59,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "env_walk_imitation",
+      "passed": true,
+      "duration": 2.3000662326812744,
+      "message": "环境 walk_imitation 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              59
+            ],
+            "dtype": "float64"
+          },
+          "walker/appendages_pos": {
+            "shape": [
+              21
+            ],
+            "dtype": "float64"
+          },
+          "walker/force": {
+            "shape": [
+              18
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64"
+          },
+          "walker/touch": {
+            "shape": [
+              6
+            ],
+            "dtype": "float64"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/ref_displacement": {
+            "shape": [
+              65,
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/ref_root_quat": {
+            "shape": [
+              65,
+              4
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            59
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.2,
+            -3.0,
+            -0.5,
+            -0.7,
+            -1.05,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9
+          ],
+          "maximum": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.2,
+            3.0,
+            0.3,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9
+          ]
+        },
+        "num_observations": 12,
+        "action_dim": 59,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "env_flight_imitation",
+      "passed": true,
+      "duration": 2.2236411571502686,
+      "message": "环境 flight_imitation 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/ref_displacement": {
+            "shape": [
+              6,
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/ref_root_quat": {
+            "shape": [
+              6,
+              4
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            12
+          ],
+          "minimum": [
+            -0.2,
+            -3.0,
+            -0.5,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -0.7,
+            -1.05,
+            -1.0
+          ],
+          "maximum": [
+            0.2,
+            3.0,
+            0.3,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.7,
+            0.7,
+            1.0
+          ]
+        },
+        "num_observations": 9,
+        "action_dim": 12,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "env_vision_guided_flight_bumps",
+      "passed": true,
+      "duration": 6.185088396072388,
+      "message": "环境 vision_guided_flight_bumps 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/left_eye": {
+            "shape": [
+              32,
+              32,
+              3
+            ],
+            "dtype": "uint8"
+          },
+          "walker/right_eye": {
+            "shape": [
+              32,
+              32,
+              3
+            ],
+            "dtype": "uint8"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/task_input": {
+            "shape": [
+              2
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            12
+          ],
+          "minimum": [
+            -0.2,
+            -3.0,
+            -0.5,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -0.7,
+            -1.05,
+            -1.0
+          ],
+          "maximum": [
+            0.2,
+            3.0,
+            0.3,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.7,
+            0.7,
+            1.0
+          ]
+        },
+        "num_observations": 10,
+        "action_dim": 12,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "env_vision_guided_flight_trench",
+      "passed": true,
+      "duration": 3.259718894958496,
+      "message": "环境 vision_guided_flight_trench 创建成功",
+      "details": {
+        "observation_spec": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              0
+            ],
+            "dtype": "float64"
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_pos": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/joints_vel": {
+            "shape": [
+              25
+            ],
+            "dtype": "float64"
+          },
+          "walker/left_eye": {
+            "shape": [
+              32,
+              32,
+              3
+            ],
+            "dtype": "uint8"
+          },
+          "walker/right_eye": {
+            "shape": [
+              32,
+              32,
+              3
+            ],
+            "dtype": "uint8"
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64"
+          },
+          "walker/task_input": {
+            "shape": [
+              2
+            ],
+            "dtype": "float64"
+          }
+        },
+        "action_spec": {
+          "shape": [
+            12
+          ],
+          "minimum": [
+            -0.2,
+            -3.0,
+            -0.5,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -0.7,
+            -1.05,
+            -1.0
+          ],
+          "maximum": [
+            0.2,
+            3.0,
+            0.3,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.7,
+            0.7,
+            1.0
+          ]
+        },
+        "num_observations": 10,
+        "action_dim": 12,
+        "reset_success": true
+      }
+    },
+    {
+      "test_name": "action_space",
+      "passed": true,
+      "duration": 2.4798271656036377,
+      "message": "动作空间测试完成",
+      "details": {
+        "action_dim": 59,
+        "action_range": {
+          "min": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.2,
+            -3.0,
+            -0.5,
+            -0.7,
+            -1.05,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -1.0,
+            -0.8,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -0.7,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.5,
+            -0.75,
+            -0.2,
+            -1.0,
+            -0.15,
+            -1.35,
+            -1.0,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9,
+            -0.9,
+            -0.15,
+            -0.3,
+            -1.0,
+            -0.7,
+            -1.35,
+            -0.8,
+            -0.9
+          ],
+          "max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.2,
+            3.0,
+            0.3,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.7,
+            0.8,
+            1.7,
+            1.0,
+            2.0,
+            1.3,
+            1.2,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.3,
+            0.8,
+            0.9,
+            1.0,
+            2.0,
+            1.3,
+            1.8,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9,
+            0.25,
+            0.8,
+            1.3,
+            1.0,
+            1.5,
+            1.3,
+            1.2,
+            0.9
+          ]
+        },
+        "test_results": {
+          "zero_action": {
+            "success": true,
+            "reward": 1.0,
+            "step_type": 1
+          },
+          "random_action": {
+            "success": true,
+            "reward": 1.0,
+            "step_type": 1
+          },
+          "min_action": {
+            "success": true,
+            "reward": 1.0,
+            "step_type": 1
+          },
+          "max_action": {
+            "success": true,
+            "reward": 1.0,
+            "step_type": 1
+          },
+          "mid_action": {
+            "success": true,
+            "reward": 1.0,
+            "step_type": 1
+          }
+        }
+      }
+    },
+    {
+      "test_name": "observation_space",
+      "passed": true,
+      "duration": 0.5034298896789551,
+      "message": "观测空间测试完成, 共 10 个观测, 总大小 286",
+      "details": {
+        "num_observations": 10,
+        "total_observation_size": 286,
+        "observation_details": {
+          "walker/accelerometer": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64",
+            "size": 3,
+            "min": -42.868322067532134,
+            "max": 397.2881364058105,
+            "mean": 115.82940739155958
+          },
+          "walker/actuator_activation": {
+            "shape": [
+              59
+            ],
+            "dtype": "float64",
+            "size": 59,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "walker/appendages_pos": {
+            "shape": [
+              21
+            ],
+            "dtype": "float64",
+            "size": 21,
+            "min": -0.1855164740137965,
+            "max": 0.16810526698640138,
+            "mean": -0.03955743791764822
+          },
+          "walker/force": {
+            "shape": [
+              18
+            ],
+            "dtype": "float64",
+            "size": 18,
+            "min": -0.07754435635147963,
+            "max": 0.09089700462555209,
+            "mean": 0.0002264551661722711
+          },
+          "walker/gyro": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64",
+            "size": 3,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "walker/joints_pos": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64",
+            "size": 85,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "walker/joints_vel": {
+            "shape": [
+              85
+            ],
+            "dtype": "float64",
+            "size": 85,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "walker/touch": {
+            "shape": [
+              6
+            ],
+            "dtype": "float64",
+            "size": 6,
+            "min": 0.043396198287049846,
+            "max": 0.0753414517789138,
+            "mean": 0.055082483283043306
+          },
+          "walker/velocimeter": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64",
+            "size": 3,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "walker/world_zaxis": {
+            "shape": [
+              3
+            ],
+            "dtype": "float64",
+            "size": 3,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.3333333333333333
+          }
+        }
+      }
+    },
+    {
+      "test_name": "reward_system",
+      "passed": true,
+      "duration": 1.0233533382415771,
+      "message": "奖励系统测试完成, 平均奖励: 1.0000",
+      "details": {
+        "num_steps": 100,
+        "total_reward": 100.0,
+        "mean_reward": 1.0,
+        "std_reward": 0.0,
+        "min_reward": 1.0,
+        "max_reward": 1.0,
+        "mean_discount": 1.0
+      }
+    },
+    {
+      "test_name": "termination_conditions",
+      "passed": true,
+      "duration": 16.066903352737427,
+      "message": "终止条件测试完成",
+      "details": {
+        "num_episodes": 5,
+        "episode_lengths": [
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "mean_episode_length": 500.0,
+        "termination_reasons": [
+          "max_steps_reached",
+          "max_steps_reached",
+          "max_steps_reached",
+          "max_steps_reached",
+          "max_steps_reached"
+        ],
+        "termination_counts": {
+          "failure": 0,
+          "time_limit": 0,
+          "max_steps_reached": 5
+        }
+      }
+    },
+    {
+      "test_name": "performance_benchmark",
+      "passed": true,
+      "duration": 3.7384631633758545,
+      "message": "性能测试完成, 185.2 steps/s",
+      "details": {
+        "num_steps": 500,
+        "total_time": 2.6998987999977544,
+        "mean_step_time_ms": 5.399797599995509,
+        "std_step_time_ms": 0.7528477372919189,
+        "min_step_time_ms": 4.417100106365979,
+        "max_step_time_ms": 12.112799915485084,
+        "steps_per_second": 185.19212646059765,
+        "real_time_factor": 0.3703842529211953
+      }
+    },
+    {
+      "test_name": "constants_config",
+      "passed": true,
+      "duration": 0.0,
+      "message": "常量与配置测试完成",
+      "details": {
+        "WALK_CONTROL_TIMESTEP": 0.002,
+        "WALK_PHYSICS_TIMESTEP": 0.0002,
+        "FLY_CONTROL_TIMESTEP": 0.0002,
+        "FLY_PHYSICS_TIMESTEP": 5e-05,
+        "TERMINAL_LINVEL": 50,
+        "TERMINAL_ANGVEL": 200,
+        "BODY_PITCH_ANGLE": 47.5,
+        "WING_PARAMS": {
+          "base_freq": 218.0,
+          "gainprm": [
+            18,
+            18,
+            18
+          ],
+          "damping": 0.00776923,
+          "stiffness": 0.01,
+          "fluidcoef": [
+            1.0,
+            0.5,
+            1.5,
+            1.7,
+            1.0
+          ],
+          "rel_freq_range": 0.05,
+          "num_freqs": 201
+        }
+      }
+    }
+  ]
+}
